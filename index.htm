@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mindrova Page</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        text-align: center;
+    }
+
+    /* 🔥 LOGO (GRADIENT + GLOW) */
+    .logo {
+        position: fixed;
+        top: 10px;
+        right: 20px;
+        font-size: 26px;
+        font-weight: bold;
+        background: linear-gradient(45deg, #ff4d4d, #ffcc00, #00c6ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 
+            0 0 5px rgba(255, 77, 77, 0.6),
+            0 0 10px rgba(255, 204, 0, 0.5),
+            0 0 15px rgba(0, 198, 255, 0.5);
+        animation: glowShift 3s infinite alternate;
+    }
+
+    @keyframes glowShift {
+        0% { filter: hue-rotate(0deg); }
+        100% { filter: hue-rotate(60deg); }
+    }
+
+    .container {
+        margin-top: 80px;
+    }
+
+    /* 🔴 MAIN IMAGE */
+    .main-img {
+        width: 300px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* TYPING TEXT */
+    .text {
+        margin-top: 20px;
+        font-size: 24px;
+        color: #333;
+        border-right: 2px solid black;
+        display: inline-block;
+        padding-right: 5px;
+    }
+
+    /* POSTERS */
+    .posters {
+        margin-top: 50px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .poster {
+        width: 150px;
+        background: white;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .poster:hover {
+        transform: scale(1.05);
+    }
+
+    .poster img {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .poster p {
+        margin-top: 8px;
+        font-size: 14px;
+        color: #444;
+    }
+
+    /* 🔥 LOADER */
+    #loader {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: #f5f5f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 9999;
+    }
+
+    .spinner {
+        width: 60px;
+        height: 60px;
+        border: 6px solid #cce7ff;
+        border-top: 6px solid #007bff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 15px;
+    }
+
+    #loader p {
+        font-size: 18px;
+        color: #333;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🔵 LOADING SCREEN -->
+<div id="loader">
+    <div class="spinner"></div>
+    <p>Please wait a moment...</p>
+</div>
+
+<!-- LOGO -->
+<div class="logo">Mindrova</div>
+
+<div class="container">
+
+    <!-- 🔴 PUT YOUR MAIN IMAGE HERE -->
+    <img src="ChatGPT Image May 6,2026 ,11_43_22AM.png" class="main-img">
+
+    <!-- TYPING TEXT -->
+    <div class="text" id="typing"></div>
+
+</div>
+
+<!-- POSTERS -->
+<div class="posters">
+
+    <!-- 🔴 POSTER 1 -->
+    <div class="poster" onclick="openPage('https://docs.google.com/presentation/d/19kD1nVxJxGtAVrU6wLO8_vkX4UeTqqzn/edit?usp=drive_link&ouid=109236961907382833877&rtpof=true&sd=true') ">
+        <p>learn HTML basics</p>
+    </div>
+
+    <!-- 🔴 POSTER 2 -->
+    <div class="poster" onclick="openPage('PUT-LINK-2-HERE')">
+        <img src="PUT-POSTER-2-IMAGE.jpg">
+        <p>coming soon...</p>
+    </div>
+
+    <!-- 🔴 POSTER 3 -->
+    <div class="poster" onclick="openPage('PUT-LINK-3-HERE')">
+        <img src="PUT-POSTER-3-IMAGE.jpg">
+        <p>coming soon...</p>
+    </div>
+
+</div>
+
+<script>
+    /* LOADER */
+    window.addEventListener("load", function() {
+        setTimeout(() => {
+            document.getElementById("loader").style.display = "none";
+        }, 1500);
+    });
+
+    /* TYPING EFFECT */
+    const texts = [
+        "Welcome to Mindrova 🚀",
+        "Learn Something New Everyday",
+        "Stay Curious...",
+        "Keep Growing!",
+		"learn coding"
+    ];
+
+    let index = 0;
+    let charIndex = 0;
+    let currentText = '';
+    let isDeleting = false;
+
+    function typeEffect() {
+        const fullText = texts[index];
+
+        if (isDeleting) {
+            currentText = fullText.substring(0, charIndex--);
+        } else {
+            currentText = fullText.substring(0, charIndex++);
+        }
+
+        document.getElementById("typing").textContent = currentText;
+
+        let speed = isDeleting ? 50 : 100;
+
+        if (!isDeleting && charIndex === fullText.length) {
+            speed = 1500;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            index = (index + 1) % texts.length;
+            speed = 500;
+        }
+
+        setTimeout(typeEffect, speed);
+    }
+
+    /* CLICK FUNCTION */
+    function openPage(link) {
+        window.open(link, "_blank");
+    }
+
+    typeEffect();
+</script>
+
+</body>
+</html>
